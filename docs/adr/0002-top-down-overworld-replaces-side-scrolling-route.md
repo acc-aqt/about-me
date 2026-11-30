@@ -16,3 +16,7 @@ The map is a readable text tilemap in a pure Overworld module (no Kaplay), with 
 - Kaplay handles a tile-grid top-down game as easily as a side-scroller, so no engine change is needed.
 - A text tilemap in code keeps the map editable in a normal diff, and a pure module lets unit tests check that every Point of Interest and Film roll is reachable from the spawn.
 - The work lands on an `overworld` branch and merges to `main` only when the Overworld fully replaces the side-scroller, so visitors never see a half-built world.
+
+## Amendment (2026-11-30)
+
+The Music & games Zone was retired in #59: track-back moved into the Maker workshop, the Zone's area became forest, and the southern path now leads only to Sport. The decision above stands; its list of Zones is kept as the record of what was decided.
