@@ -882,12 +882,6 @@ export const SCENERY_PROPS: readonly { at: Tile; prop: PropName }[] = [
   { at: { col: 3, row: 44 }, prop: "archery target" },
   { at: { col: 5, row: 44 }, prop: "archery target" },
   { at: { col: 7, row: 44 }, prop: "kit chest" },
-  { at: { col: 35, row: 34 }, prop: "speaker" },
-  { at: { col: 37, row: 34 }, prop: "speaker" },
-  { at: { col: 52, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 53, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 54, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 49, row: 41 }, prop: "speaker" },
 ];
 
 export function themedProp(poiId: string): ThemedObject | undefined {

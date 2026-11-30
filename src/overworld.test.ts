@@ -190,6 +190,14 @@ describe("Overworld", () => {
     for (const zone of content.zones) expect(taken.has(key(zone.filmRoll!)), zone.id).toBe(false);
   });
 
+  it("leaves no reachable ground outside a Zone except paths joining them, none of which dead-ends in the forest", () => {
+    const betweenZones = OVERWORLD_MAP.flatMap((line, row) => [...line].map((_, col) => ({ col, row }))).filter(
+      (tile) => isReachableFromSpawn(tile) && zoneAt(tile) === undefined,
+    );
+    const strays = betweenZones.filter((tile) => tileKindAt(tile) !== "path" || neighbours(tile).filter(isWalkable).length < 2);
+    expect(strays.map(key)).toEqual([]);
+  });
+
   it("does not reach tiles walled off from the spawn", () => {
     expect(isReachableFromSpawn(SPAWN)).toBe(true);
     expect(isReachableFromSpawn({ col: 0, row: 0 })).toBe(false);
