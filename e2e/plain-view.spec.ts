@@ -15,7 +15,7 @@ test.describe("Plain view without JavaScript", () => {
       for (const poi of zone.pointsOfInterest) {
         const poiArticle = zoneSection.getByRole("article", { name: poi.title, exact: true });
         await expect(poiArticle.getByRole("heading", { level: 3, name: poi.title, exact: true })).toBeVisible();
-        if (poi.body) await expect(poiArticle).toContainText(poi.body);
+        if (poi.body !== undefined) await expect(poiArticle).toContainText(poi.body);
         if (poi.subtitle) await expect(poiArticle).toContainText(poi.subtitle);
         if (poi.dates) await expect(poiArticle).toContainText(poi.dates);
         for (const link of poi.links ?? []) {
@@ -34,9 +34,11 @@ test.describe("Plain view without JavaScript", () => {
   test("opens with the intro from the Start Zone", async ({ page }) => {
     await page.goto("./plain/");
     const intro = content.zones[0].pointsOfInterest[0];
+    const introBody = intro.body ?? "";
+    expect(introBody, "the intro's body").not.toBe("");
 
     await expect(page.getByRole("main").getByRole("article").first()).toHaveAccessibleName(intro.title);
-    await expect(page.getByRole("main").getByRole("article").first()).toContainText(intro.body!);
+    await expect(page.getByRole("main").getByRole("article").first()).toContainText(introBody);
   });
 
   test("shows every Inventory item from the Content file", async ({ page }) => {
