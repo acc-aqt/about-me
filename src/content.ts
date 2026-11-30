@@ -181,15 +181,18 @@ export const content: Content = {
         {
           id: "lens-caps",
           title: "3D-printed lens caps",
-          body: "A tool that builds 3D-printable CAD models for slip-over camera lens caps.",
+          body:
+            "A tool that builds 3D-printable CAD models for slip-over camera lens caps. I also simulated the TPU cap in CalculiX, squeezed and pulled open between two fingers, to see how far it stretches before it gets close to tearing. Overkill for a lens cap, but a good project for learning implicit models in CalculiX.",
           links: [{ label: "lens-cap-model on GitHub", url: "https://github.com/acc-aqt/lens-cap-model" }],
           placement: { col: 15, row: 24 },
         },
         {
-          id: "reelmaker",
-          title: "ReelMaker",
+          id: "calculix-models",
+          title: "CalculiX models",
+          subtitle: "Finite element studies",
           body:
-            "A tool that builds reels from a set of images and videos and an audio file. It detects the rhythm of the song, so the visuals change on the beat.",
+            "I used Abaqus as a student and now use the open-source solver CalculiX to deepen my understanding of the finite element method. Benchmarks are checked against analytical solutions and NAFEMS reference values on coarse, medium and fine meshes, and my own studies start with a tennis-racket impact in explicit dynamics.",
+          links: [{ label: "calculix-models on GitHub", url: "https://github.com/acc-aqt/calculix-models" }],
           placement: { col: 11, row: 22 },
         },
         {

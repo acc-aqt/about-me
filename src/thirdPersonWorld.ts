@@ -378,7 +378,7 @@ const POI_MODELS: Readonly<Record<string, PoiModel>> = {
   mtu: { shape: "engine works", height: 4 },
   framewise: { shape: "computer", height: 1.3 },
   "lens-caps": { shape: "3D printer", height: 1.3 },
-  reelmaker: { shape: "workbench", height: 1.1 },
+  "calculix-models": { shape: "workbench", height: 1.1 },
   "preset-fitting": { shape: "computer", height: 1.3 },
   jordan: { shape: "camera stand", height: 1.5 },
   norway: { shape: "camera stand", height: 1.5 },
