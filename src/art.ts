@@ -751,43 +751,6 @@ const PROPS = {
       "kkkkkkkkkkkk",
     ]),
   ],
-  speaker: [
-    paintedRows(16, [
-      "kkkkkkkkkk",
-      "kddddddddk",
-      "kdddssdddk",
-      "kddsddsddk",
-      "kdddssdddk",
-      "kddddddddk",
-      "kddssssddk",
-      "kdssddssdk",
-      "kdsdkkdsdk",
-      "kdssddssdk",
-      "kddssssddk",
-      "kddddddddk",
-      "kkkkkkkkkk",
-    ]),
-  ],
-  "arcade cabinet": [
-    paintedRows(16, [
-      ".kkkkkkkkkk.",
-      ".kmmmmmmmmk.",
-      ".kkkkkkkkkk.",
-      ".kbbbbbbbbk.",
-      ".kbccbbbbbk.",
-      ".kbbbbGbbbk.",
-      ".kbbbGGGbbk.",
-      ".kkkkkkkkkk.",
-      "kppppppppppk",
-      "kpkppppyprpk",
-      "kkkkkkkkkkkk",
-      ".kppppppppk.",
-      ".kpppyypppk.",
-      ".kppppppppk.",
-      ".kppppppppk.",
-      ".kkkkkkkkkk.",
-    ]),
-  ],
 } satisfies Record<string, Prop | readonly PropLayer[]>;
 
 type PropName = keyof typeof PROPS;
