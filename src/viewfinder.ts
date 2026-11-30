@@ -63,7 +63,7 @@ export function createViewfinder(dialog: HTMLDialogElement, onClose: () => void)
     title.textContent = poi.title;
     setOptionalText(subtitle, poi.subtitle);
     setOptionalText(dates, poi.dates);
-    body.textContent = poi.body;
+    setOptionalText(body, poi.body);
 
     shownPhotos = poi.photos ?? [];
     photos.hidden = shownPhotos.length === 0;

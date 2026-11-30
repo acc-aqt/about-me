@@ -13,7 +13,7 @@ test("I opens the Inventory showing every item from the Content file", async ({ 
   const inventory = await openInventory(page, isMobile);
 
   await expect(inventory).toBeVisible();
-  await expect(inventory.getByRole("listitem").filter({ hasText: "LS-DYNA" })).toBeVisible();
+  await expect(inventory.getByRole("listitem").filter({ hasText: "CalculiX" })).toBeVisible();
   for (const item of content.inventory) {
     await expect(inventory.getByRole("listitem").filter({ hasText: item.name })).toContainText(item.description);
   }

@@ -81,19 +81,19 @@ export const OVERWORLD_MAP: readonly string[] = [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT***=******TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTT***=******TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT............................T=...p.p....................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT========================================================TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT............................TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TT....................ppp...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TT..........BBBBBBB.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TT..........BBBBBBB.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TT..........BBBBBBBp........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT..............XXXXXXXXXXXXX.TT..........BBBBBBB.........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT............................TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT.p.p.p......................TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT............................TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTT*.......................**.TT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT............................T=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT==============================TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT............................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.XXXXXXXXXXXX.XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT..............XXXXXXXXXXXXX.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT............................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.p.p.p......................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT............................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTT*.......................**.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTTT^^^^:^^^^^^^^^^TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTTTT^^^^S:::::::::S^^TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TTTTTTTTT^^SSSSSSSSSSSSS:SSS^^TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -122,7 +122,7 @@ export const SPAWN: Tile = { col: 29, row: 24 };
 export type TileRect = { left: number; top: number; right: number; bottom: number };
 
 /**
- * Tiles in no rectangle, such as the southern path before its fork, belong to no Zone. Contact's corner lies inside
+ * Tiles in no rectangle, such as the southern path down to Sport, belong to no Zone. Contact's corner lies inside
  * the Hub's rectangle and wins there; no other rectangles overlap.
  */
 export const ZONE_RECTS: Record<ZoneId, TileRect> = {
@@ -132,7 +132,6 @@ export const ZONE_RECTS: Record<ZoneId, TileRect> = {
   "maker-workshop": { left: 1, top: 17, right: 21, bottom: 33 },
   contact: { left: 23, top: 26, right: 28, bottom: 28 },
   sport: { left: 1, top: 34, right: 30, bottom: 63 },
-  "music-and-games": { left: 31, top: 34, right: 58, bottom: 48 },
 };
 
 function area({ left, top, right, bottom }: TileRect) {
@@ -196,7 +195,7 @@ export const HUB_SIGNPOSTS: Signpost[] = [
   { tile: { col: 31, row: 18 }, leadsTo: ["photography-trail"] },
   { tile: { col: 23, row: 22 }, leadsTo: ["maker-workshop"] },
   { tile: { col: 36, row: 22 }, leadsTo: ["career-road"] },
-  { tile: { col: 32, row: 28 }, leadsTo: ["sport", "music-and-games"] },
+  { tile: { col: 32, row: 28 }, leadsTo: ["sport"] },
 ];
 
 const signpostTiles = new Set(HUB_SIGNPOSTS.map(({ tile }) => tileKey(tile)));

@@ -31,7 +31,7 @@ export type PointOfInterest = {
   title: string;
   subtitle?: string;
   dates?: string;
-  body: string;
+  body?: string;
   photos?: Photo[];
   links?: Link[];
   placement: Footprint;
@@ -43,7 +43,6 @@ export type ZoneId =
   | "maker-workshop"
   | "photography-trail"
   | "sport"
-  | "music-and-games"
   | "contact";
 
 export type Zone = {
@@ -91,7 +90,7 @@ export const content: Content = {
           title: "Hi, I'm Alexander",
           subtitle: "Software developer, mechanical engineer, photographer",
           body:
-            "I'm a software developer for computer-aided engineering methods at MTU Aero Engines in Munich, and a mechanical engineer from TUM. I'm also a travel and landscape photographer. I like building tools, and I swim, play tennis and go ski touring.",
+            "I'm a software developer for computer-aided engineering methods at MTU Aero Engines in Munich, a mechanical engineer from TUM, and a passionate photographer.",
           placement: { col: 26, row: 21 },
         },
       ],
@@ -118,7 +117,7 @@ export const content: Content = {
           subtitle: "Chassis engineering intern; CFRP research project",
           dates: "2013 & 2016",
           body:
-            "I interned in chassis engineering and worked on a research project on CFRP (carbon-fibre-reinforced plastic) technology.",
+            "I interned in chassis engineering and worked on a research project on CFRP (carbon-fibre-reinforced plastic) material modelling and process simulation.",
           links: [{ label: "BMW Group", url: "https://www.bmwgroup.com/" }],
           placement: { col: 49, row: 19, width: 9, height: 4 },
         },
@@ -181,15 +180,18 @@ export const content: Content = {
         {
           id: "lens-caps",
           title: "3D-printed lens caps",
-          body: "A tool that builds 3D-printable CAD models for slip-over camera lens caps.",
+          body:
+            "A tool that builds 3D-printable CAD models for slip-over camera lens caps. I also simulated the TPU cap in CalculiX, squeezed and pulled open between two fingers, to see how far it stretches before it gets close to tearing. Overkill for a lens cap, but a good project for learning implicit models in CalculiX.",
           links: [{ label: "lens-cap-model on GitHub", url: "https://github.com/acc-aqt/lens-cap-model" }],
           placement: { col: 15, row: 24 },
         },
         {
-          id: "reelmaker",
-          title: "ReelMaker",
+          id: "calculix-models",
+          title: "CalculiX models",
+          subtitle: "Finite element studies",
           body:
-            "A tool that builds reels from a set of images and videos and an audio file. It detects the rhythm of the song, so the visuals change on the beat.",
+            "I used Abaqus as a student and now use the open-source solver CalculiX to deepen my understanding of the finite element method. Benchmarks are checked against analytical solutions and NAFEMS reference values on coarse, medium and fine meshes, and my own studies start with a tennis-racket impact in explicit dynamics.",
+          links: [{ label: "calculix-models on GitHub", url: "https://github.com/acc-aqt/calculix-models" }],
           placement: { col: 11, row: 22 },
         },
         {
@@ -197,6 +199,18 @@ export const content: Content = {
           title: "Lightroom preset fitting",
           body: "Fits Lightroom presets so that Fuji and Leica raws match a target JPG look.",
           placement: { col: 7, row: 24 },
+        },
+        {
+          id: "track-back",
+          title: "track-back",
+          subtitle: "Music party game",
+          body:
+            "A music party game: players sort the songs currently playing by their year of release. It plays your own Spotify or Apple Music playlists and runs on a Python server with a web UI.",
+          links: [
+            { label: "Play the track-back web demo", url: "https://acc-aqt.github.io/track-back/web_ui/index.html" },
+            { label: "track-back on GitHub", url: "https://github.com/acc-aqt/track-back" },
+          ],
+          placement: { col: 3, row: 22 },
         },
       ],
     },
@@ -485,13 +499,11 @@ export const content: Content = {
         {
           id: "swimming-pool",
           title: "Swimming pool",
-          body: "Swimming is one of the sports I do for fun.",
           placement: { col: 16, row: 37, width: 13, height: 6 },
         },
         {
           id: "tennis-court",
           title: "Tennis court",
-          body: "I also play tennis.",
           placement: { col: 3, row: 37, width: 12, height: 5 },
         },
         {
@@ -502,26 +514,6 @@ export const content: Content = {
             { label: "Norway ski touring gallery", url: "https://www.carrels.photography/norway-skitouring/" },
           ],
           placement: { col: 15, row: 60, width: 2, height: 1 },
-        },
-      ],
-    },
-    {
-      id: "music-and-games",
-      title: "Music & games",
-      fastTravelTo: "track-back",
-      filmRoll: { col: 49, row: 40 },
-      pointsOfInterest: [
-        {
-          id: "track-back",
-          title: "track-back",
-          subtitle: "Jukebox",
-          body:
-            "A music party game: players sort the songs currently playing by their year of release. It plays your own Spotify or Apple Music playlists and runs on a Python server with a web UI.",
-          links: [
-            { label: "Play the track-back web demo", url: "https://acc-aqt.github.io/track-back/web_ui/index.html" },
-            { label: "track-back on GitHub", url: "https://github.com/acc-aqt/track-back" },
-          ],
-          placement: { col: 36, row: 34 },
         },
       ],
     },
@@ -548,18 +540,13 @@ export const content: Content = {
   ],
   inventory: [
     { id: "python", name: "Python", description: "My everyday language: framewise and the track-back server are written in it." },
-    { id: "java", name: "Java", description: "Programming language." },
-    { id: "matlab", name: "MATLAB", description: "Numerical computing and engineering scripts." },
-    { id: "ls-dyna", name: "LS-DYNA", description: "Structural simulation methods for composites." },
-    { id: "abaqus", name: "Abaqus", description: "FEM simulation." },
-    { id: "cae-automation", name: "CAE automation", description: "Automated simulation pre- and post-processing tooling." },
+    { id: "calculix", name: "CalculiX", description: "Open-source FEM solver I use for personal projects." },
+    { id: "abaqus", name: "Abaqus", description: "Commercial FEM simulation software." },
+    { id: "cae-automation", name: "CAE automation", description: "Tools and methods for computer-aided engineering, which I built during my studies and now develop at work." },
     { id: "catia-v5", name: "CATIA V5", description: "CAD modelling." },
-    { id: "git", name: "Git", description: "Version control." },
     { id: "scrum", name: "Scrum", description: "Agile teamwork." },
     { id: "ai-coding-agents", name: "AI coding agents", description: "Building tools with agents, with design and review by me." },
-    { id: "lightroom-classic", name: "Lightroom Classic", description: "Photo editing and presets." },
-    { id: "cameras", name: "Fujifilm & Leica cameras", description: "My cameras for travel and landscape photography." },
-    { id: "3d-printing", name: "3D printing", description: "Printing parts such as my slip-over lens caps." },
+    { id: "photography", name: "Photography", description: "My passion, on film and digital." },
   ],
 };
 

@@ -5,10 +5,14 @@ import { PIXEL_FONT_CHARS } from "./pixel-font";
 
 const pointsOfInterest = content.zones.flatMap((zone) => zone.pointsOfInterest);
 
-function linkUrls(poiId: string) {
+function pointOfInterest(poiId: string) {
   const poi = pointsOfInterest.find((candidate) => candidate.id === poiId);
   if (!poi) throw new Error(`No Point of Interest with id ${poiId}`);
-  return (poi.links ?? []).map((link) => link.url);
+  return poi;
+}
+
+function linkUrls(poiId: string) {
+  return (pointOfInterest(poiId).links ?? []).map((link) => link.url);
 }
 
 describe("Content file", () => {
@@ -70,15 +74,24 @@ describe("Content file", () => {
 
 
 
-  it("has a Maker workshop with framewise, lens caps, ReelMaker and preset fitting", () => {
+  it("has a Maker workshop with framewise, lens caps, CalculiX models, preset fitting and track-back", () => {
     const zone = zoneById("maker-workshop");
     expect(zone.title).toBe("Maker workshop");
-    expect(zone.pointsOfInterest.map((poi) => poi.title)).toEqual([
+    expect(zone.pointsOfInterest.map((poi) => poi.id)).toEqual([
       "framewise",
-      "3D-printed lens caps",
-      "ReelMaker",
-      "Lightroom preset fitting",
+      "lens-caps",
+      "calculix-models",
+      "preset-fitting",
+      "track-back",
     ]);
+  });
+
+  it("has no ReelMaker anywhere", () => {
+    expect(pointsOfInterest.map((poi) => poi.id)).not.toContain("reelmaker");
+  });
+
+  it("has no Music & games Zone", () => {
+    expect(content.zones.map((zone) => zone.title)).not.toContain("Music & games");
   });
 
   it("links framewise to GitHub and to PyPI as framewise-cull", () => {
@@ -88,10 +101,26 @@ describe("Content file", () => {
     ]);
   });
 
-  it("links the lens caps to their public repo and leaves private projects unlinked", () => {
+  it("links CalculiX models and the lens caps to their public repos and leaves preset fitting unlinked", () => {
+    expect(linkUrls("calculix-models")).toEqual(["https://github.com/acc-aqt/calculix-models"]);
     expect(linkUrls("lens-caps")).toEqual(["https://github.com/acc-aqt/lens-cap-model"]);
-    expect(linkUrls("reelmaker")).toEqual([]);
     expect(linkUrls("preset-fitting")).toEqual([]);
+  });
+
+  it("tells how the lens caps were simulated in CalculiX", () => {
+    const lensCaps = pointOfInterest("lens-caps");
+    expect(lensCaps.title).toBe("3D-printed lens caps");
+    expect(lensCaps.body).toMatch(/simulated the TPU cap in CalculiX/);
+    expect(lensCaps.body).toMatch(/learning implicit models/);
+  });
+
+  it("tells the CalculiX models story from Abaqus to the tennis-racket impact", () => {
+    const calculix = pointOfInterest("calculix-models");
+    expect(calculix.title).toBe("CalculiX models");
+    expect(calculix.subtitle).toBe("Finite element studies");
+    expect(calculix.body).toMatch(/Abaqus as a student/);
+    expect(calculix.body).toMatch(/NAFEMS/);
+    expect(calculix.body).toMatch(/tennis-racket impact/);
   });
 
   it("has a Sport Zone with a swimming pool, tennis court and ski-touring slope", () => {
@@ -104,10 +133,11 @@ describe("Content file", () => {
     ]);
   });
 
-  it("has a Music & games Zone with the track-back jukebox linking to its web demo", () => {
-    const zone = zoneById("music-and-games");
-    expect(zone.title).toBe("Music & games");
-    expect(zone.pointsOfInterest.map((poi) => poi.id)).toEqual(["track-back"]);
+  it("calls track-back a music party game and links its web demo and GitHub repo", () => {
+    const trackBack = pointOfInterest("track-back");
+    expect(trackBack.title).toBe("track-back");
+    expect(trackBack.subtitle).toBe("Music party game");
+    expect(trackBack.body).toMatch(/sort the songs currently playing by their year of release/);
     expect(linkUrls("track-back")).toEqual([
       "https://acc-aqt.github.io/track-back/web_ui/index.html",
       "https://github.com/acc-aqt/track-back",
@@ -116,7 +146,7 @@ describe("Content file", () => {
 
   it("has an Inventory of skills and tools, including the CAE and photography ones", () => {
     const names = content.inventory.map((item) => item.name);
-    expect(names).toEqual(expect.arrayContaining(["Python", "LS-DYNA", "Abaqus", "CATIA V5", "Git", "Lightroom Classic"]));
+    expect(names).toEqual(expect.arrayContaining(["Python", "CalculiX", "Abaqus", "CATIA V5", "Photography"]));
   });
 
   it("gives every Inventory item a unique id, a name and a description", () => {
@@ -141,7 +171,7 @@ describe("Content file", () => {
       for (const poi of zone.pointsOfInterest) {
         expect(poi.id, poi.title).toMatch(/^[a-z0-9-]+$/);
         expect(poi.title.trim(), poi.id).not.toBe("");
-        expect(poi.body.trim(), poi.id).not.toBe("");
+        if (poi.body !== undefined) expect(poi.body.trim(), poi.id).not.toBe("");
       }
     }
   });

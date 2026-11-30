@@ -3,7 +3,7 @@
 - **Player**: the pixel Alexander-with-camera the visitor controls.
 - **Overworld**: the single top-down map the Player explores tile by tile. Avoid: "Route", "level".
 - **Hub**: Munich, the central Zone where the Player spawns and from which a path leads to every other Zone; the Contact mailbox stands in the Hub itself.
-- **Zone**: a themed region of the Overworld reached from the Hub (Career road, Maker workshop, Photography trail, Sport, Music & games, Contact).
+- **Zone**: a themed region of the Overworld reached from the Hub (Career road, Maker workshop, Photography trail, Sport, Contact).
 - **Point of Interest (POI)**: an in-world object the Player can photograph to reveal content. Avoid: "hotspot", "trigger".
 - **Footprint**: the rectangle of solid tiles a POI covers, sized like the real thing beside the Player (1 tile ≈ 1.2 m); facing any tile of it from outside faces the POI. Small objects have a one-tile Footprint.
 - **Cat**: Berlioz (black) or Manouche (grey/orange), who wander the Hub's grass. Not a POI: the Shutter makes a Cat turn, sit and show a heart instead of opening the Viewfinder.

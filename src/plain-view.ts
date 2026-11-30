@@ -34,7 +34,7 @@ function renderPointOfInterest(poi: PointOfInterest): string {
 
   return `<article class="poi" aria-labelledby="${headingId}">
 <header><h3 id="${headingId}">${escapeHtml(poi.title)}</h3>${optionalParagraph("poi-subtitle", poi.subtitle)}${optionalParagraph("poi-dates", poi.dates)}</header>
-<p>${escapeHtml(poi.body)}</p>
+${optionalParagraph("poi-body", poi.body)}
 ${photos ? `<div class="poi-photos">${photos}</div>` : ""}
 ${links ? `<ul class="poi-links">${links}</ul>` : ""}
 </article>`;

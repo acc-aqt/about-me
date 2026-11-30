@@ -343,20 +343,6 @@ const SHAPE_BUILDERS: Record<PoiShape, Builder> = {
   jukebox,
 };
 
-const speaker: Builder = () => [
-  box(0.6, 1.1, 0.5, DARK),
-  roller(0.2, 0.04, 0x55565e, { y: 0.4, z: 0.26, turnY: Math.PI / 2 }),
-  roller(0.1, 0.04, 0x55565e, { y: 0.85, z: 0.26, turnY: Math.PI / 2 }),
-];
-
-const arcadeCabinet: Builder = () => [
-  box(0.7, 1.7, 0.7, 0x2c3e8f),
-  box(0.6, 0.45, 0.04, 0x63d2a0, { y: 1.05, z: 0.3, turnX: -0.2 }),
-  box(0.72, 0.18, 0.3, 0xf2c230, { y: 1.55, z: 0.25 }),
-  box(0.7, 0.08, 0.3, DARK, { y: 0.78, z: 0.45 }),
-  cylinder(0.04, 0.12, 0xc0393b, { x: -0.15, y: 0.86, z: 0.45 }),
-];
-
 const SCENERY_PROP_BUILDERS: Record<string, Builder> = {
   workbench,
   anvil: () => [box(0.3, 0.35, 0.3, DARK_WOOD), box(0.55, 0.18, 0.22, 0x4a4d55, { y: 0.35 })],
@@ -369,8 +355,6 @@ const SCENERY_PROP_BUILDERS: Record<string, Builder> = {
     roller(0.12, 0.14, 0xf2c230, { y: 0.9, turnY: Math.PI / 2 }),
   ],
   "kit chest": () => [box(0.8, 0.45, 0.5, WOOD), box(0.82, 0.06, 0.52, METAL, { y: 0.3 })],
-  speaker,
-  "arcade cabinet": arcadeCabinet,
 };
 
 /** Munich's blue-and-white maypole, with crossbars of guild boards and a green crown. */

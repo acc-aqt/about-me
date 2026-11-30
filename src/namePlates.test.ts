@@ -18,7 +18,7 @@ const titles = (player: Tile, facing: (typeof DIRECTIONS)[number]) => shownNameP
 
 describe("Name plates", () => {
   it("names every Point of Interest and every Hub signpost", () => {
-    expect(NAME_PLATES.map((plate) => plate.text)).toEqual(expect.arrayContaining(["framewise", "Maker workshop", "Darkroom", "Sport / Music & games"]));
+    expect(NAME_PLATES.map((plate) => plate.text)).toEqual(expect.arrayContaining(["framewise", "Maker workshop", "Darkroom", "Sport"]));
   });
 
   it("sits just above its tile, centred on it", () => {

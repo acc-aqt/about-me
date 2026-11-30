@@ -751,43 +751,6 @@ const PROPS = {
       "kkkkkkkkkkkk",
     ]),
   ],
-  speaker: [
-    paintedRows(16, [
-      "kkkkkkkkkk",
-      "kddddddddk",
-      "kdddssdddk",
-      "kddsddsddk",
-      "kdddssdddk",
-      "kddddddddk",
-      "kddssssddk",
-      "kdssddssdk",
-      "kdsdkkdsdk",
-      "kdssddssdk",
-      "kddssssddk",
-      "kddddddddk",
-      "kkkkkkkkkk",
-    ]),
-  ],
-  "arcade cabinet": [
-    paintedRows(16, [
-      ".kkkkkkkkkk.",
-      ".kmmmmmmmmk.",
-      ".kkkkkkkkkk.",
-      ".kbbbbbbbbk.",
-      ".kbccbbbbbk.",
-      ".kbbbbGbbbk.",
-      ".kbbbGGGbbk.",
-      ".kkkkkkkkkk.",
-      "kppppppppppk",
-      "kpkppppyprpk",
-      "kkkkkkkkkkkk",
-      ".kppppppppk.",
-      ".kpppyypppk.",
-      ".kppppppppk.",
-      ".kppppppppk.",
-      ".kkkkkkkkkk.",
-    ]),
-  ],
 } satisfies Record<string, Prop | readonly PropLayer[]>;
 
 type PropName = keyof typeof PROPS;
@@ -865,7 +828,7 @@ export const THEMED_PROPS: Readonly<Record<string, ThemedObject>> = {
   "contact-board": "mailbox",
   framewise: "computer",
   "lens-caps": "3D printer",
-  reelmaker: "workbench",
+  "calculix-models": "workbench",
   "preset-fitting": "computer",
   "swimming-pool": "swimming pool",
   "tennis-court": "tennis court",
@@ -882,12 +845,6 @@ export const SCENERY_PROPS: readonly { at: Tile; prop: PropName }[] = [
   { at: { col: 3, row: 44 }, prop: "archery target" },
   { at: { col: 5, row: 44 }, prop: "archery target" },
   { at: { col: 7, row: 44 }, prop: "kit chest" },
-  { at: { col: 35, row: 34 }, prop: "speaker" },
-  { at: { col: 37, row: 34 }, prop: "speaker" },
-  { at: { col: 52, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 53, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 54, row: 37 }, prop: "arcade cabinet" },
-  { at: { col: 49, row: 41 }, prop: "speaker" },
 ];
 
 export function themedProp(poiId: string): ThemedObject | undefined {
