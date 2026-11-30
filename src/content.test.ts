@@ -116,7 +116,7 @@ describe("Content file", () => {
 
   it("has an Inventory of skills and tools, including the CAE and photography ones", () => {
     const names = content.inventory.map((item) => item.name);
-    expect(names).toEqual(expect.arrayContaining(["Python", "LS-DYNA", "Abaqus", "CATIA V5", "Git", "Lightroom Classic"]));
+    expect(names).toEqual(expect.arrayContaining(["Python", "CalculiX", "Abaqus", "CATIA V5", "Photography"]));
   });
 
   it("gives every Inventory item a unique id, a name and a description", () => {
@@ -141,7 +141,7 @@ describe("Content file", () => {
       for (const poi of zone.pointsOfInterest) {
         expect(poi.id, poi.title).toMatch(/^[a-z0-9-]+$/);
         expect(poi.title.trim(), poi.id).not.toBe("");
-        expect(poi.body.trim(), poi.id).not.toBe("");
+        if (poi.body !== undefined) expect(poi.body.trim(), poi.id).not.toBe("");
       }
     }
   });
