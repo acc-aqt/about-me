@@ -328,6 +328,15 @@ describe("Overworld", () => {
     }
   });
 
+  it("offers Fast-travel to exactly the remaining Zones, with no Music & games landing", () => {
+    expect(zoneIds).toEqual(["start", "career-road", "maker-workshop", "photography-trail", "sport", "contact"]);
+    for (const zoneId of zoneIds) {
+      expect(isReachableFromSpawn(fastTravelLanding(zoneId).tile), zoneId).toBe(true);
+    }
+    // @ts-expect-error The Music & games Zone id no longer exists.
+    expect(() => fastTravelLanding("music-and-games")).toThrow("No Zone with id music-and-games");
+  });
+
   it("lands Fast-travel to a Zone without a featured Point of Interest where its path leaves the Hub, facing into the Zone", () => {
     expect(fastTravelLanding("photography-trail")).toEqual({ tile: { col: 30, row: 16 }, facing: "up" });
     expect(fastTravelLanding("maker-workshop")).toEqual({ tile: { col: 21, row: 23 }, facing: "left" });
