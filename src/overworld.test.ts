@@ -215,8 +215,8 @@ describe("Overworld", () => {
     for (const zone of content.zones) expect(filmRollCover(zone.filmRoll!), zone.id).toBeDefined();
   });
 
-  it("hides the Maker workshop, Sport and Music & games Film rolls behind the props in front of them", () => {
-    for (const zone of content.zones.filter(({ id }) => ["maker-workshop", "sport", "music-and-games"].includes(id))) {
+  it("hides the Maker workshop and Sport Film rolls behind the props in front of them", () => {
+    for (const zone of content.zones.filter(({ id }) => ["maker-workshop", "sport"].includes(id))) {
       expect(filmRollCover(zone.filmRoll!), zone.id).toBe("down");
       expect(tileKindAt(tileAhead(zone.filmRoll!, "down")), zone.id).toBe("prop");
     }
@@ -312,7 +312,6 @@ describe("Overworld", () => {
 
   it("lands Fast-travel in front of a Zone's featured Point of Interest, facing it", () => {
     expect(fastTravelLanding("career-road")).toEqual({ tile: { col: 82, row: 23 }, facing: "up" });
-    expect(fastTravelLanding("music-and-games")).toEqual({ tile: { col: 36, row: 35 }, facing: "up" });
     for (const zone of content.zones) {
       if (zone.fastTravelTo === undefined) continue;
       const landing = fastTravelLanding(zone.id);

@@ -74,7 +74,7 @@ describe("Content file", () => {
 
 
 
-  it("has a Maker workshop with framewise, lens caps, CalculiX models and preset fitting", () => {
+  it("has a Maker workshop with framewise, lens caps, CalculiX models, preset fitting and track-back", () => {
     const zone = zoneById("maker-workshop");
     expect(zone.title).toBe("Maker workshop");
     expect(zone.pointsOfInterest.map((poi) => poi.id)).toEqual([
@@ -82,11 +82,16 @@ describe("Content file", () => {
       "lens-caps",
       "calculix-models",
       "preset-fitting",
+      "track-back",
     ]);
   });
 
   it("has no ReelMaker anywhere", () => {
     expect(pointsOfInterest.map((poi) => poi.id)).not.toContain("reelmaker");
+  });
+
+  it("has no Music & games Zone", () => {
+    expect(content.zones.map((zone) => zone.title)).not.toContain("Music & games");
   });
 
   it("links framewise to GitHub and to PyPI as framewise-cull", () => {
@@ -128,10 +133,11 @@ describe("Content file", () => {
     ]);
   });
 
-  it("has a Music & games Zone with the track-back jukebox linking to its web demo", () => {
-    const zone = zoneById("music-and-games");
-    expect(zone.title).toBe("Music & games");
-    expect(zone.pointsOfInterest.map((poi) => poi.id)).toEqual(["track-back"]);
+  it("calls track-back a music party game and links its web demo and GitHub repo", () => {
+    const trackBack = pointOfInterest("track-back");
+    expect(trackBack.title).toBe("track-back");
+    expect(trackBack.subtitle).toBe("Music party game");
+    expect(trackBack.body).toMatch(/sort the songs currently playing by their year of release/);
     expect(linkUrls("track-back")).toEqual([
       "https://acc-aqt.github.io/track-back/web_ui/index.html",
       "https://github.com/acc-aqt/track-back",

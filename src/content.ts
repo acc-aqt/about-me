@@ -43,7 +43,6 @@ export type ZoneId =
   | "maker-workshop"
   | "photography-trail"
   | "sport"
-  | "music-and-games"
   | "contact";
 
 export type Zone = {
@@ -200,6 +199,18 @@ export const content: Content = {
           title: "Lightroom preset fitting",
           body: "Fits Lightroom presets so that Fuji and Leica raws match a target JPG look.",
           placement: { col: 7, row: 24 },
+        },
+        {
+          id: "track-back",
+          title: "track-back",
+          subtitle: "Music party game",
+          body:
+            "A music party game: players sort the songs currently playing by their year of release. It plays your own Spotify or Apple Music playlists and runs on a Python server with a web UI.",
+          links: [
+            { label: "Play the track-back web demo", url: "https://acc-aqt.github.io/track-back/web_ui/index.html" },
+            { label: "track-back on GitHub", url: "https://github.com/acc-aqt/track-back" },
+          ],
+          placement: { col: 3, row: 22 },
         },
       ],
     },
@@ -503,26 +514,6 @@ export const content: Content = {
             { label: "Norway ski touring gallery", url: "https://www.carrels.photography/norway-skitouring/" },
           ],
           placement: { col: 15, row: 60, width: 2, height: 1 },
-        },
-      ],
-    },
-    {
-      id: "music-and-games",
-      title: "Music & games",
-      fastTravelTo: "track-back",
-      filmRoll: { col: 49, row: 40 },
-      pointsOfInterest: [
-        {
-          id: "track-back",
-          title: "track-back",
-          subtitle: "Jukebox",
-          body:
-            "A music party game: players sort the songs currently playing by their year of release. It plays your own Spotify or Apple Music playlists and runs on a Python server with a web UI.",
-          links: [
-            { label: "Play the track-back web demo", url: "https://acc-aqt.github.io/track-back/web_ui/index.html" },
-            { label: "track-back on GitHub", url: "https://github.com/acc-aqt/track-back" },
-          ],
-          placement: { col: 36, row: 34 },
         },
       ],
     },

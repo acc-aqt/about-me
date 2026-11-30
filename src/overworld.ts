@@ -132,7 +132,6 @@ export const ZONE_RECTS: Record<ZoneId, TileRect> = {
   "maker-workshop": { left: 1, top: 17, right: 21, bottom: 33 },
   contact: { left: 23, top: 26, right: 28, bottom: 28 },
   sport: { left: 1, top: 34, right: 30, bottom: 63 },
-  "music-and-games": { left: 31, top: 34, right: 58, bottom: 48 },
 };
 
 function area({ left, top, right, bottom }: TileRect) {
@@ -196,7 +195,7 @@ export const HUB_SIGNPOSTS: Signpost[] = [
   { tile: { col: 31, row: 18 }, leadsTo: ["photography-trail"] },
   { tile: { col: 23, row: 22 }, leadsTo: ["maker-workshop"] },
   { tile: { col: 36, row: 22 }, leadsTo: ["career-road"] },
-  { tile: { col: 32, row: 28 }, leadsTo: ["sport", "music-and-games"] },
+  { tile: { col: 32, row: 28 }, leadsTo: ["sport"] },
 ];
 
 const signpostTiles = new Set(HUB_SIGNPOSTS.map(({ tile }) => tileKey(tile)));

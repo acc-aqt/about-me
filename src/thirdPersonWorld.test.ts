@@ -357,7 +357,7 @@ describe("Third-person world", () => {
     it("names every Point of Interest and every Hub Signpost", () => {
       const texts = FLOATING_NAME_PLATES.map((p) => p.text);
       expect(texts).toHaveLength(content.zones.flatMap((zone) => zone.pointsOfInterest).length + HUB_SIGNPOSTS.length);
-      expect(texts).toEqual(expect.arrayContaining(["framewise", "Darkroom", "Maker workshop", "Sport / Music & games"]));
+      expect(texts).toEqual(expect.arrayContaining(["framewise", "Darkroom", "Maker workshop", "Sport"]));
     });
 
     it("floats centred above the top of its Point of Interest's model", () => {

@@ -3,7 +3,7 @@ import { SCENERY_PROPS, THEMED_PROPS, themedProp } from "./art";
 import { content, zoneById, type ZoneId } from "./content";
 import { MAP_COLUMNS, MAP_ROWS, tileKindAt, zoneAt } from "./overworld";
 
-const themedZones: ZoneId[] = ["maker-workshop", "sport", "music-and-games"];
+const themedZones: ZoneId[] = ["maker-workshop", "sport"];
 
 describe("Overworld art", () => {
   it("draws every trip on the Photography trail as a camera stand and the Darkroom as its hut", () => {
@@ -38,20 +38,19 @@ describe("Overworld art", () => {
     expect(themedProp("no-such-point")).toBeUndefined();
   });
 
-  it("draws every Point of Interest in the Maker workshop, Sport and Music & games as a themed object", () => {
+  it("draws every Point of Interest in the Maker workshop and Sport as a themed object", () => {
     for (const id of themedZones) {
       for (const poi of zoneById(id).pointsOfInterest) expect(themedProp(poi.id), poi.id).toBeDefined();
     }
   });
 
-  it("dresses the Maker workshop with workbenches and a 3D printer, and Sport and Music & games with their own props", () => {
+  it("dresses the Maker workshop with workbenches, a 3D printer and the track-back jukebox, and Sport with its own props", () => {
     const propsIn = (id: ZoneId) => [
       ...zoneById(id).pointsOfInterest.map((poi) => themedProp(poi.id)),
       ...SCENERY_PROPS.filter(({ at }) => zoneAt(at) === id).map(({ prop }) => prop),
     ];
-    expect(propsIn("maker-workshop")).toEqual(expect.arrayContaining(["workbench", "3D printer", "anvil"]));
+    expect(propsIn("maker-workshop")).toEqual(expect.arrayContaining(["workbench", "3D printer", "anvil", "jukebox"]));
     expect(propsIn("sport")).toEqual(expect.arrayContaining(["archery target", "tennis court", "swimming pool", "summit cross"]));
-    expect(propsIn("music-and-games")).toEqual(expect.arrayContaining(["jukebox", "speaker", "arcade cabinet"]));
   });
 
   it("stands a scenery prop on every prop tile of the map, and nowhere else", () => {
