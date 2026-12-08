@@ -829,6 +829,7 @@ export const THEMED_PROPS: Readonly<Record<string, ThemedObject>> = {
   framewise: "computer",
   "lens-caps": "3D printer",
   "calculix-models": "workbench",
+  "ccx-rs": "computer",
   "preset-fitting": "computer",
   "swimming-pool": "swimming pool",
   "tennis-court": "tennis court",
