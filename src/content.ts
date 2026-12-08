@@ -195,6 +195,18 @@ export const content: Content = {
           placement: { col: 11, row: 22 },
         },
         {
+          id: "ccx-rs",
+          title: "ccx-rs",
+          subtitle: "Finite element solver in Rust",
+          body:
+            "An unofficial Rust reimplementation of the CalculiX solver ccx. It reads the same input decks and writes the same result files, and so far covers static analysis with solid elements, linear and geometrically nonlinear. Its results are checked against ccx itself, analytical solutions and NAFEMS benchmarks. Built with AI coding agents; design and review by me.",
+          links: [
+            { label: "ccx-rs on GitHub", url: "https://github.com/acc-aqt/ccx-rs" },
+            { label: "Benchmark report", url: "https://github.com/acc-aqt/ccx-rs/blob/main/bench/REPORT.md" },
+          ],
+          placement: { col: 11, row: 24 },
+        },
+        {
           id: "preset-fitting",
           title: "Lightroom preset fitting",
           body: "Fits Lightroom presets so that Fuji and Leica raws match a target JPG look.",

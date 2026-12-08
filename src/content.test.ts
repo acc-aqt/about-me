@@ -74,13 +74,14 @@ describe("Content file", () => {
 
 
 
-  it("has a Maker workshop with framewise, lens caps, CalculiX models, preset fitting and track-back", () => {
+  it("has a Maker workshop with framewise, lens caps, CalculiX models, ccx-rs, preset fitting and track-back", () => {
     const zone = zoneById("maker-workshop");
     expect(zone.title).toBe("Maker workshop");
     expect(zone.pointsOfInterest.map((poi) => poi.id)).toEqual([
       "framewise",
       "lens-caps",
       "calculix-models",
+      "ccx-rs",
       "preset-fitting",
       "track-back",
     ]);
@@ -121,6 +122,17 @@ describe("Content file", () => {
     expect(calculix.body).toMatch(/Abaqus as a student/);
     expect(calculix.body).toMatch(/NAFEMS/);
     expect(calculix.body).toMatch(/tennis-racket impact/);
+  });
+
+  it("calls ccx-rs a finite element solver in Rust and links its GitHub repo and benchmark report", () => {
+    const ccxRs = pointOfInterest("ccx-rs");
+    expect(ccxRs.title).toBe("ccx-rs");
+    expect(ccxRs.subtitle).toBe("Finite element solver in Rust");
+    expect(ccxRs.body).toMatch(/unofficial Rust reimplementation of the CalculiX solver ccx/);
+    expect(linkUrls("ccx-rs")).toEqual([
+      "https://github.com/acc-aqt/ccx-rs",
+      "https://github.com/acc-aqt/ccx-rs/blob/main/bench/REPORT.md",
+    ]);
   });
 
   it("has a Sport Zone with a swimming pool, tennis court and ski-touring slope", () => {
